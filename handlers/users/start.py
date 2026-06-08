@@ -5,7 +5,7 @@ from aiogram import F, Router
 from aiogram.filters import CommandStart, Command
 from aiogram.types import Message
 from loader import db,bot
-from keyboards.default.main import main
+# from keyboards.default.main import main
 from filters.admin import IsAdmin
 import asyncio
 
@@ -23,6 +23,7 @@ async def start(message: Message):
         print(e)
 
 
+
 # @start_router.message(F.text=='👤users', IsAdmin())
 # async def users_count(message: Message):
 #     count = db.count_users()
@@ -32,7 +33,7 @@ async def start(message: Message):
 @start_router.message(Command('rek'), IsAdmin())
 async def start_rek(message: Message):
     users = db.select_all_users()
-    video='BAACAgIAAxkBAAIHEWoUIL7QgQXPZ74RKWeMp4z8xTh7AAJPnwACru2gSMmCb4lVCIqnOwQ'
+    video='BAACAgIAAxkBAAIIDGomkcvgiqKUzDUoa89b6Aw6twABXgADmQACZCo5SX57H3plkjfhOwQ'
     for user in users:
         try:
             await bot.send_video(user[0], video, caption='shoma')
