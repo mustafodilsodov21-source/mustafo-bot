@@ -12,7 +12,7 @@ import asyncio
 start_router = Router()
 @start_router.message(CommandStart())
 async def start(message: Message):
-    await message.answer(f"Hello {message.from_user.first_name}", reply_markup=main)
+    await message.answer(f"Hello {message.from_user.first_name}")
     try:
         db.add_user(
             id = message.from_user.id,
